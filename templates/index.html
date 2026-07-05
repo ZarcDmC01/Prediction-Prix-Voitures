@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Estimation voiture{% endblock %}
+
+{% block content %}
+
+<div style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('{{ url_for('static', filename='Comparaison de voitures de luxe 1.png') }}');
+    background-size: cover;        /* prend toute la surface */
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+"></div>
+
+<div class="container d-flex flex-column align-items-center justify-content-center" 
+     style="height: 100vh; overflow: hidden;">
+
+    <div class="d-flex justify-content-center mb-5 flex-wrap">
+        <a href="{{ url_for('Sign_Up') }}" class="btn btn-primary btn-lg m-2">
+            Créer un compte
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg m-2">
+            Connexion
+        </a>
+    </div>
+
+    <div class="row justify-content-center text-left w-100">
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div class="card p-3 shadow-sm h-100" 
+                 style="background: rgba(255,255,255,0.1); border: none; color: white;">
+                <h3 class="font-weight-bold">Estimation basée sur le marché</h3>
+                <p>
+                    Les prix sont calculés à partir de données réelles du marché automobile
+                    pour fournir une estimation cohérente et actuelle.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div class="card p-3 shadow-sm h-100" 
+                 style="background: rgba(255,255,255,0.1); border: none; color: white;">
+                <h3 class="font-weight-bold">Critères détaillés</h3>
+                <p>
+                    Marque, modèle, année, kilométrage, motorisation et état général
+                    sont pris en compte pour affiner le prix.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div class="card p-3 shadow-sm h-100" 
+                 style="background: rgba(255,255,255,0.1); border: none; color: white;">
+                <h3 class="font-weight-bold">Algorithme intelligent</h3>
+                <p>
+                    Un modèle statistique analyse les tendances pour proposer
+                    une valeur réaliste et justifiable.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div class="card p-3 shadow-sm h-100" 
+                 style="background: rgba(255,255,255,0.1); border: none; color: white;">
+                <h3 class="font-weight-bold">Sécurisé et rapide</h3>
+                <p>
+                    Une interface claire pour obtenir une estimation en quelques secondes,
+                    via un accès sécurisé pour protéger notre Intelligence Artificielle.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

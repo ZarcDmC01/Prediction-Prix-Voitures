@@ -1,0 +1,28 @@
+# Environnements Python
+JR_Ocas/
+Ocass/
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Sous-repo existant (autre compte)
+git-ture/
+
+# Bases de données
+*.db
+*.sqlite
+
+# Cheat sheets non liés au projet
+data/Matplotlib_sheet/
+data/Pandas_sheet/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Fichiers temporaires
+da.txt

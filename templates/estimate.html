@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimation Voiture</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        /* body { background-color: #f4f6f8; } */
+        .hero { background: linear-gradient(to right, #4facfe, #00f2fe); color: white; }
+        .container-box { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0px 5px 15px rgba(0,0,0,0.1); margin-top: 2rem; }
+        table.data { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        table.data th, table.data td { padding: 0.5rem 1rem; border: 1px solid #ddd; }
+        table.data th { background-color: #00d1b2; color: white; }
+        .submit-btn { background: #00d1b2; color: white; border: none; width: 100%; font-weight: bold; }
+        .submit-btn:hover { background: #00b89c; }
+    </style>
+</head>
+<body>
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item" href="/">
+      <strong>🚗 Argus Auto AI</strong>
+    </a>
+  </div>
+
+  <div id="navbarBasicExample" class="navbar-menu">
+    <div class="navbar-start">
+      <a class="navbar-item" href="{{ url_for('dashboard') }}">📈 Dashboard</a>
+      <a class="navbar-item" href="{{ url_for('estimate') }}">💰 Estimation</a>
+    </div>
+
+    <div class="navbar-end">
+      <div class="navbar-item">
+        <div class="buttons">
+          <a class="button is-danger is-light" href="{{ url_for('logout') }}">Déconnexion</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<section class="hero is-small">
+    <div class="hero-body">
+        <div class="container">
+            <h1 class="title">Estimation du prix d'une voiture</h1>
+            <h2 class="subtitle">Remplissez le formulaire ci-dessous pour obtenir une estimation</h2>
+        </div>
+    </div>
+</section>
+
+<div class="container container-box">
+    <form method="POST">
+        <div class="columns is-multiline">
+            
+            <div class="column is-one-third">
+                <label class="label">Marque</label>
+                <div class="select is-fullwidth">
+                    <select name="Marque" id="marque_select" required onchange="updateModels()">
+                        <option value="">Sélectionnez une marque</option>
+                        {% for brand in brands %}
+                            <option value="{{ brand }}">{{ brand }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Modèle</label>
+                <div class="select is-fullwidth">
+                    <select name="Modele" id="modele_select" required disabled>
+                        <option value="">Choisissez d'abord une marque</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Location</label>
+                <div class="select is-fullwidth">
+                    <select name="Location" required>
+                        <option value="">Sélectionnez une ville</option>
+                        {% for loc in locations %}
+                            <option value="{{ loc }}">{{ loc }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Année</label>
+                <input class="input" type="number" name="Year" placeholder="ex: 2015" checked min="1998" max="2020" required>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Kilomètres parcourus</label>
+                <input class="input" type="number" name="Kilometers_Driven" min="0" max="300000" placeholder="ex: 50000" required>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Nombre de sièges</label>
+                <input class="input" type="number" name="Seats" min="1" max="10" placeholder="ex: 5" required>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Fuel Type</label>
+                <div class="select is-fullwidth">
+                    <select name="Fuel_Type" required>
+                        <option value="">Sélectionnez un type</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="CNG">CNG</option>
+                        <option value="Electric">Electric</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Transmission</label>
+                <div class="select is-fullwidth">
+                    <select name="Transmission" required>
+                        <option value="">Sélectionnez la transmission</option>
+                        <option value="Manual">Manual</option>
+                        <option value="Automatic">Automatic</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Owner Type</label>
+                <div class="select is-fullwidth">
+                    <select name="Owner_Type" required>
+                        <option value="">Sélectionnez le type</option>
+                        <option value="First">First</option>
+                        <option value="Second">Second</option>
+                        <option value="Third">Third</option>
+                        <option value="Fourth & Above">Fourth & Above</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="column is-one-third">
+                <label class="label">Mileage</label>
+                <input class="input" type="number" name="Mileage" min="0" max="29" placeholder="ex: 18.5 kmpl" required>
+            </div>
+            <div class="column is-one-third">
+                <label class="label">Engine</label>
+                <input class="input" type="number" name="Engine" min="72" max="6000" placeholder="ex: 1197 CC" required>
+            </div>
+            <div class="column is-one-third">
+                <label class="label">Power</label>
+                <input class="input" type="number" name="Power" min="34" max="560" placeholder="ex: 82 bhp" required>
+            </div>
+        </div>
+        
+        <div class="has-text-centered">
+            <button class="button submit-btn is-large mt-4">Calculer l'estimation</button>
+        </div>
+    </form>
+
+    {% if prediction %}
+    <div class="notification is-success mt-6 has-text-centered">
+        <p class="is-size-4"><strong>Prix estimé :</strong> {{ prediction }} €</p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="notification is-danger mt-4">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if tables %}
+    <h3 class="title is-4 mt-5">Résumé de votre configuration :</h3>
+    <div class="table-container">
+        {% for table in tables %}
+            {{ table|safe }}
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const brandsData = {{ brands_dict | tojson }};
+
+    function updateModels() {
+        const marqueSelect = document.getElementById('marque_select');
+        const modeleSelect = document.getElementById('modele_select');
+        const selectedBrand = marqueSelect.value;
+
+        modeleSelect.innerHTML = '<option value="">-- Sélectionnez un modèle --</option>';
+
+        if (selectedBrand && brandsData[selectedBrand]) {
+            modeleSelect.disabled = false;
+            brandsData[selectedBrand].sort().forEach(model => {
+                const option = document.createElement('option');
+                option.value = model;
+                option.text = model;
+                modeleSelect.add(option);
+            });
+        } else {
+            modeleSelect.disabled = true;
+            modeleSelect.innerHTML = '<option value="">Choisissez d\'abord une marque</option>';
+        }
+    }
+</script>
+
+</body>
+</html>

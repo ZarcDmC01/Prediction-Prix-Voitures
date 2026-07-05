@@ -1,0 +1,81 @@
+/* ======================= Global ======================= */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2b0b0b, #550000); /* rouge sombre style mist */
+    font-family: "Segoe UI", sans-serif;
+    color: #fff;
+}
+
+/* ======================= Titres ======================= */
+h1, h2, h3, h4 {
+    text-align: center;
+    color: #ff4c4c; /* rouge vif pour titres */
+    margin-bottom: 1.5rem;
+}
+
+/* ======================= Column ======================= */
+.column {
+    background: transparent;
+}
+
+/* ======================= Boxes ======================= */
+.box {
+    background-color: #1a0a0a; /* box sombre */
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 15px 40px rgba(255, 0, 0, 0.25); /* ombre rouge */
+}
+
+/* ======================= Inputs ======================= */
+.input {
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #2b0b0b;
+    color: #fff;
+    border: 1px solid #550000;
+}
+
+.input::placeholder {
+    color: #ff9999;
+}
+
+.input:focus {
+    border-color: #ff4c4c;
+    box-shadow: 0 0 0 2px rgba(255, 76, 76, 0.3);
+}
+
+/* ======================= Checkbox ======================= */
+.checkbox {
+    font-size: 0.9rem;
+    color: #ff9999;
+}
+
+/* ======================= Buttons ======================= */
+.button.is-info {
+    background: linear-gradient(135deg, #ff4c4c, #880000);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button.is-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 76, 76, 0.5);
+}
+
+/* ======================= Tables ======================= */
+.table {
+    color: #fff;
+}
+
+.table th, .table td {
+    border-color: #880000;
+}
